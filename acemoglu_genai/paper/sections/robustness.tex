@@ -1,6 +1,6 @@
 \section{Robustness}\label{sec:robustness}
 
-We subject the main findings to a battery of robustness checks. Table~\ref{tab:robustness} summarizes the results. Across all seven alternative specifications, the treatment effect remains statistically insignificant, confirming the null result from Section~\ref{sec:results}.
+We subject the main findings to a battery of robustness checks. Table~\ref{tab:robustness} summarizes the results. Across all eight alternative specifications, the treatment effect remains statistically insignificant, confirming the null result from Section~\ref{sec:results}.
 
 \input{tables/tab_robustness}
 
@@ -21,6 +21,8 @@ Second, we replace the binary treatment with a continuous interaction, using the
 \paragraph{Excluding COVID years.} The COVID-19 pandemic (2020--2021) introduced a major global shock that differentially affected countries depending on policy responses, sectoral composition, and health infrastructure. We re-estimate the model after dropping the years 2020 and 2021 from the sample. The coefficient is $-0.041$ ($p = 0.333$), essentially unchanged from the baseline.
 
 \paragraph{Observed GDP only.} Our baseline specification includes IMF-projected GDP data for 2025--2026. To ensure that the results are not driven by these projections, we restrict the sample to years with observed WDI data (2000--2024). The coefficient is $-0.035$ ($p = 0.355$), nearly identical to the full-sample estimate. This confirms that our null result does not depend on the quality of GDP projections.
+
+\paragraph{Balanced panel.} Our baseline panel is unbalanced: 12 countries have fewer than 27 annual observations, primarily due to state dissolution (Serbia, Montenegro), conflict (Sudan, Syria, Afghanistan), economic crisis (Lebanon, Sri Lanka), or late data availability (Timor-Leste, Pakistan, Bolivia, Bhutan, Djibouti). Attrition is skewed toward the control group (8 of 12 dropped countries are low-RoL), which could bias the DiD if the missing low-RoL countries would have grown faster in the post-period. To address this concern, we restrict the sample to the 149 countries observed in all 27 years (2000--2026). The coefficient on the balanced panel is $-0.050$ ($p = 0.224$), slightly larger in magnitude than the baseline but still statistically insignificant. The null result is therefore not driven by differential attrition across treatment groups.
 
 \subsection{Bad Controls and Collider Bias}
 
