@@ -1,0 +1,23 @@
+\section{Data}\label{sec:data}
+
+\subsection{Sources}
+
+We construct a country-year panel covering 161 countries over the period 2000--2026 by combining three data sources.
+
+\paragraph{GDP per capita.} Our dependent variable is real GDP per capita at purchasing power parity (PPP), measured in constant 2021 international dollars. For 2000--2024, we use the World Development Indicators \citep[WDI;][]{worldbank_wdi}, accessed through the Quality of Government (QoG) Standard Time Series dataset (January 2026 release). For 2025--2026, we extend the series using IMF World Economic Outlook (WEO) projections: we compute the nominal GDP per capita growth rate from the IMF data and apply it to the last observed WDI PPP value.\footnote{This projection assumes that nominal and PPP growth rates are approximately equal over short horizons. Country fixed effects in our regressions absorb any level differences introduced by this approximation.} We flag the projected observations with an indicator variable and verify that our results are robust to their exclusion (Section~\ref{sec:robustness}). All regressions use the natural logarithm of GDP per capita.
+
+\paragraph{Rule of Law.} Our treatment variable is based on the Worldwide Governance Indicators \citep[WGI;][]{worldbank_wgi} Rule of Law estimate, which ranges from approximately $-2.5$ to $+2.5$. The WGI Rule of Law index captures ``perceptions of the extent to which agents have confidence in and abide by the rules of society, and in particular the quality of contract enforcement, property rights, the police, and the courts, as well as the likelihood of crime and violence'' \citep{worldbank_wgi}. We compute a time-invariant baseline measure as the country-level average over 2015--2019, ensuring that treatment assignment is determined entirely by pre-treatment institutional quality.
+
+\paragraph{Control variables.} We include four time-varying controls from the WDI and Penn World Table (PWT), accessed through the QoG dataset: trade openness (trade as a percentage of GDP), human capital (PWT Human Capital Index), internet penetration (internet users as a percentage of population), and population (in logs). We also control for annual GDP growth in one specification.
+
+\subsection{Treatment Assignment}
+
+We assign countries to treatment and control groups based on a median split of the baseline Rule of Law index. Countries with a baseline score at or above the median ($-0.236$) are classified as ``high rule of law'' (treatment group); those below the median are classified as ``low rule of law'' (control group). This yields 71 high-rule-of-law and 90 low-rule-of-law countries. We define the post-treatment period as 2023 onward, corresponding to the year in which GenAI tools became widely available. The treatment variable is the interaction $\text{HighRoL}_i \times \text{Post2022}_t$.
+
+Table~\ref{tab:summary_stats} presents summary statistics by treatment group for the pre-treatment period (2000--2022). The two groups differ substantially in levels: high-rule-of-law countries have mean GDP per capita of \$37,101 versus \$9,190 for low-rule-of-law countries, higher human capital (2.98 versus 2.12), greater internet penetration (54\% versus 21\%), and higher trade openness (102\% versus 71\% of GDP). These level differences are absorbed by country fixed effects in our regressions. The key identification assumption is that the \textit{trends} in log GDP per capita would have been parallel across groups in the absence of the GenAI shock.
+
+\input{tables/tab_summary_stats}
+
+\subsection{Sample Construction}
+
+We restrict the sample to countries with a maximum population of at least 500,000, excluding micro-states whose GDP dynamics may be driven by idiosyncratic factors. After merging all data sources and applying this filter, the final panel contains 4,288 country-year observations: 161 countries observed over 27 years (2000--2026). Of these, 308 observations (for 2025--2026) use IMF-projected GDP. Coverage of control variables is somewhat more limited, particularly for 2025--2026 where WDI data has not yet been released; our progressive specifications in Section~\ref{sec:results} show that the results are robust to the reduction in sample size caused by including controls.

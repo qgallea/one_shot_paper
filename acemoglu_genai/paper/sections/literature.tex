@@ -1,0 +1,33 @@
+\section{Literature Review}\label{sec:literature}
+
+This paper sits at the intersection of two literatures: the institutional determinants of long-run growth and the macroeconomics of artificial intelligence. We briefly review each before discussing the critical junctures framework that motivates our empirical test.
+
+\subsection{Institutions and Economic Growth}
+
+The idea that institutions are a fundamental cause of long-run economic development has become one of the most influential propositions in modern economics. The seminal contributions by \citet{acemoglu2001} and \citet{acemoglu2002} established that differences in institutional quality---measured by protection against expropriation, rule of law, and constraints on executive power---explain a large share of cross-country income variation, even after accounting for geography and culture. \citet{acemoglu2005} formalized the argument that institutions shape economic incentives, technology adoption, and human capital accumulation, making them a ``fundamental cause'' of growth differences rather than merely a proximate one.
+
+The institutional framework received its fullest articulation in \citet{acemoglu2012}, which introduced the distinction between inclusive institutions (those that distribute political power broadly and enforce property rights) and extractive institutions (those that concentrate power and resources among elites). A central prediction of this framework is that inclusive institutions enable societies to benefit from technological disruptions, while extractive institutions prevent the broad-based adoption and diffusion of new technologies.
+
+\subsection{Critical Junctures and Institutional Divergence}
+
+The concept of critical junctures is central to the Acemoglu--Robinson framework. Critical junctures are defined as major events---such as the Black Death, the Atlantic trade, the Industrial Revolution, or decolonization---that interact with pre-existing institutional differences to produce lasting divergence in economic trajectories. As \citet{acemoglu2025nobel} articulates in his Nobel Lecture, the mechanism operates through a feedback loop: inclusive institutions allow societies to adopt and benefit from new technologies, which in turn reinforces these institutions, whereas extractive institutions block technological gains and perpetuate underdevelopment.
+
+The empirical evidence for the critical junctures hypothesis is primarily historical. \citet{acemoglu2002} documented a ``reversal of fortune'' whereby formerly rich regions (those with dense indigenous populations) became relatively poor after European colonization, as colonizers imposed extractive institutions. The Industrial Revolution serves as the canonical critical juncture: Britain's relatively inclusive institutions allowed it to harness steam power and mechanization, while absolutist regimes in continental Europe initially resisted industrialization \citep{acemoglu2012}.
+
+A natural question is whether the GenAI revolution constitutes a new critical juncture. The technological disruption is clearly large: generative AI has the potential to automate a wide range of cognitive tasks and transform knowledge-intensive industries. Whether this disruption interacts with institutional quality to produce divergence is precisely what we test.
+
+\subsection{The Macroeconomics of Artificial Intelligence}
+
+\citet{acemoglu2024ai} provides the most careful assessment of AI's macroeconomic potential, arguing that the effects are likely to be modest in the near term. His analysis estimates that AI-driven total factor productivity (TFP) gains will amount to roughly 0.53--0.66 percentage points over a decade---meaningful but far below the transformative predictions of some industry commentators. Key reasons for this moderation include the limited share of tasks that AI can currently perform, diminishing marginal returns to automation, and the slow pace of complementary organizational change.
+
+\citet{acemoglu2023power} further argue that the effects of AI on growth depend critically on the ``direction'' of technological change. If AI is deployed primarily to automate workers rather than to augment their capabilities, the growth effects may be concentrated among capital owners rather than generating broad-based prosperity---a pattern that would interact with institutional quality in complex ways.
+
+These considerations suggest that any test of the critical junctures hypothesis using GenAI must grapple with timing. If the macroeconomic effects of AI take a decade or more to materialize, a DiD analysis covering only a few post-treatment years may lack the power to detect institutional divergence, even if the mechanism is operative.
+
+\subsection{Difference-in-Differences Methodology}
+
+Our identification strategy relies on the difference-in-differences framework, which has undergone substantial methodological development in recent years. \citet{roth2023} provide a comprehensive synthesis of the recent econometrics literature, highlighting key issues including the parallel trends assumption, treatment effect heterogeneity, and the pitfalls of two-way fixed effects (TWFE) estimation.
+
+\citet{goodmanbacon2021} showed that TWFE estimators with staggered treatment timing can produce biased estimates due to ``forbidden comparisons'' between early- and late-treated units. \citet{dechaisemartin2020} demonstrated that TWFE may assign negative weights to some treatment effects when effects are heterogeneous over time. \citet{callaway2021} proposed an alternative estimator that avoids these issues by computing group-time average treatment effects.
+
+In our setting, these concerns are mitigated by the fact that treatment timing is uniform: all countries experience the GenAI shock simultaneously (beginning in late 2022/early 2023). This sharp, common treatment date means that the standard TWFE estimator does not suffer from the staggered-adoption biases identified in the recent literature \citep{baker2025did}. Nevertheless, we discuss and verify the parallel trends assumption using an event study specification with leads and lags.

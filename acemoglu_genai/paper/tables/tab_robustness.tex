@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Robustness Checks}
+\label{tab:robustness}
+\begin{threeparttable}
+\begin{tabular}{lccccc}
+\toprule
+Specification & $\hat{\beta}$ & Std. Err. & $p$-value & $N$ & Clusters \\
+\midrule
+Main baseline (Table \ref{tab:main_results}, col.~1) & -0.0372 & (0.0400) & 0.353 & 4,288 & 161 \\
+\midrule
+Placebo: fake treatment at 2015 & -0.0382 & (0.0342) & 0.265 & 3,665 & 161 \\
+Placebo: fake treatment at 2018 & -0.0271 & (0.0337) & 0.422 & 3,665 & 161 \\
+Top vs.\ bottom RoL tercile & 0.0279 & (0.0432) & 0.518 & 2,871 & 108 \\
+Continuous RoL $\times$ Post2022 & -0.0089 & (0.0194) & 0.645 & 4,249 & 159 \\
+Drop OPEC/commodity countries & -0.0642 & (0.0397) & 0.106 & 3,802 & 143 \\
+Exclude 2020--2021 (COVID) & -0.0411 & (0.0425) & 0.333 & 3,968 & 161 \\
+Observed GDP only (2000--2024) & -0.0345 & (0.0373) & 0.355 & 3,980 & 161 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} All specifications include country and year fixed effects. Standard errors clustered at country level. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,27 @@
+# Data manipulation
+pandas>=2.0
+numpy>=1.24
+
+# Econometrics
+statsmodels>=0.14
+linearmodels>=5.0
+# pyfixest>=0.18  # Optional: modern FE estimator, uncomment if available
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.12
+
+# Tables
+stargazer>=0.0.7
+
+# Data sources
+pycountry>=22.3
+openpyxl>=3.1        # For reading Excel files from World Bank
+wbgapi>=1.0          # World Bank API (optional)
+
+# Jupyter
+jupyter>=1.0
+nbformat>=5.0
+
+# Utilities
+tqdm>=4.65

@@ -1,0 +1,81 @@
+\documentclass[12pt]{article}
+
+% --- Geometry & Spacing ---
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\doublespacing
+
+% --- Math ---
+\usepackage{amsmath,amssymb,amsfonts}
+
+% --- Tables ---
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{siunitx}           % Align numbers in tables
+
+% --- Figures ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% --- References & Links ---
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\bibliographystyle{aer}
+
+% --- Misc ---
+\usepackage{appendix}
+\usepackage{pdflscape}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% --- Paths ---
+\graphicspath{{figures/}}
+
+% === Document ===
+\title{To What Extent Is the GenAI Revolution a Critical Juncture? \\
+\large Evidence from Institutional Divergence in Economic Growth}
+
+\author{Quentin Gallea\thanks{The Causal Mindset. Email: [email].
+This paper was co-authored with Claude Code (Anthropic), an AI-powered coding agent. Claude Code autonomously executed the full research pipeline---data cleaning, panel construction, econometric estimation, figure and table generation, and paper drafting---through agentic workflows, with the author providing research direction, methodological decisions, and editorial oversight.}
+\and Claude Code\thanks{Anthropic. Claude Code is an agentic coding tool powered by Claude (Opus 4.6). It contributed to all stages of this project: data pipeline construction, regression analysis, LaTeX table and figure generation, and paper writing.}}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+We test whether the generative AI revolution (post-2022) has operated as a ``critical juncture'' amplifying economic divergence along institutional lines, as predicted by the Acemoglu framework. Using a difference-in-differences design, we compare GDP per capita trajectories of 161 countries classified by pre-treatment Rule of Law quality. We find no evidence of institutional divergence: the treatment effect is small, negative, and statistically insignificant ($\hat{\beta} = -0.037$, $p = 0.35$), suggesting that high-rule-of-law countries have not experienced differential GDP growth since the onset of GenAI. This null result is robust to placebo tests, alternative treatment definitions, and sample restrictions. We interpret these findings as consistent with the view that AI's macroeconomic effects are too modest and too slow to generate detectable divergence within four post-treatment years.
+\\[0.5em]
+\textbf{Keywords}: Critical junctures, institutions, rule of law, generative AI, difference-in-differences \\
+\textbf{JEL Codes}: O33, O43, C21
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% --- Sections ---
+\input{sections/introduction}
+\input{sections/literature}
+\input{sections/data}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/robustness}
+\input{sections/conclusion}
+
+% --- References ---
+\newpage
+\bibliography{references}
+
+% --- Appendix ---
+\newpage
+\appendix
+\input{sections/appendix}
+
+\end{document}

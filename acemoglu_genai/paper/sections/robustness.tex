@@ -1,0 +1,27 @@
+\section{Robustness}\label{sec:robustness}
+
+We subject the main findings to a battery of robustness checks. Table~\ref{tab:robustness} summarizes the results. Across all seven alternative specifications, the treatment effect remains statistically insignificant, confirming the null result from Section~\ref{sec:results}.
+
+\input{tables/tab_robustness}
+
+\subsection{Placebo Tests}
+
+We conduct two placebo tests by assigning fake treatment dates in the pre-treatment period. Using only data through 2022, we estimate the DiD model with fictitious treatment onsets at 2015 and 2018. If our baseline null result were driven by a genuine absence of differential effects rather than a pre-existing trend, we would expect the placebo coefficients to be small and insignificant. The results confirm this: the placebo coefficient for a fake 2015 treatment is $-0.038$ ($p = 0.265$), and for a fake 2018 treatment it is $-0.027$ ($p = 0.422$). The similarity between the placebo and true treatment effects reinforces the interpretation that there is no institutional divergence in GDP growth during our sample period---neither before nor after the GenAI shock.
+
+\subsection{Alternative Treatment Definitions}
+
+We explore two alternative definitions of institutional quality. First, we replace the median split with a tercile split, comparing only the top and bottom terciles of the Rule of Law distribution (dropping the middle tercile). This more extreme contrast between institutional regimes yields a positive but insignificant coefficient ($\hat{\beta} = 0.028$, $p = 0.518$). The sign reversal relative to the baseline---though neither estimate is significant---underscores the fragility of any directional interpretation.
+
+Second, we replace the binary treatment with a continuous interaction, using the (standardized) baseline Rule of Law score interacted with the post-2022 indicator. This specification yields a coefficient of $-0.009$ ($p = 0.645$), confirming that there is no linear relationship between institutional quality and post-GenAI GDP performance.
+
+\subsection{Sample Restrictions}
+
+\paragraph{Excluding OPEC and commodity-dependent countries.} Oil-exporting economies may confound our estimates if commodity price dynamics systematically differ from the GenAI shock. We drop 18 OPEC members and major oil/gas exporters from the sample. The coefficient increases in magnitude to $-0.064$ ($p = 0.106$), approaching but not reaching conventional significance levels. This suggests that the inclusion of commodity exporters, which tend to have low Rule of Law scores but experienced favorable terms-of-trade shocks in 2022--2023, attenuates the (already insignificant) negative estimate.
+
+\paragraph{Excluding COVID years.} The COVID-19 pandemic (2020--2021) introduced a major global shock that differentially affected countries depending on policy responses, sectoral composition, and health infrastructure. We re-estimate the model after dropping the years 2020 and 2021 from the sample. The coefficient is $-0.041$ ($p = 0.333$), essentially unchanged from the baseline.
+
+\paragraph{Observed GDP only.} Our baseline specification includes IMF-projected GDP data for 2025--2026. To ensure that the results are not driven by these projections, we restrict the sample to years with observed WDI data (2000--2024). The coefficient is $-0.035$ ($p = 0.355$), nearly identical to the full-sample estimate. This confirms that our null result does not depend on the quality of GDP projections.
+
+\subsection{Discussion of Parallel Trends}
+
+The event study in Section~\ref{sec:results} revealed a formal rejection of the parallel trends assumption (Wald test $p = 0.013$). This is a potential threat to identification. However, several considerations temper this concern. First, the rejection appears driven primarily by a single coefficient at $k = -2$ (year 2020), which coincides with the COVID-19 shock---a plausible common shock that differentially affected countries with stronger health systems and service-oriented economies. Second, the visual pattern of pre-treatment coefficients does not suggest a systematic upward or downward trend, but rather isolated fluctuations. Third, and most importantly, the post-treatment coefficients are uniformly small and insignificant regardless of the pre-treatment dynamics, suggesting that the null result is not an artifact of violated parallel trends.

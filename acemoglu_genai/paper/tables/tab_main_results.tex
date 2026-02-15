@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\caption{Main DiD Results: Effect of GenAI on GDP Divergence}
+\label{tab:main_results}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Baseline & Basic & Extended & Full \\
+\midrule
+HighRoL $\times$ Post2022 & -0.0372 & -0.0355 & -0.0565* & -0.0495 \\
+ & (0.0400) & (0.0315) & (0.0318) & (0.0323) \\
+Trade openness &  & -0.0007 & -0.0008 & -0.0009* \\
+ &  & (0.0005) & (0.0005) & (0.0005) \\
+Log population &  & -0.4592*** & -0.3872*** & -0.3861*** \\
+ &  & (0.0989) & (0.1089) & (0.1100) \\
+Human capital &  &  & 0.0119 & 0.0027 \\
+ &  &  & (0.1072) & (0.1074) \\
+Internet users (\%) &  &  & 0.0004 & 0.0007 \\
+ &  &  & (0.0008) & (0.0008) \\
+GDP growth (\%) &  &  &  & 0.0044*** \\
+ &  &  &  & (0.0011) \\
+\midrule
+Country FE & Yes & Yes & Yes & Yes \\
+Year FE & Yes & Yes & Yes & Yes \\
+Observations & 4,288 & 3,622 & 2,936 & 2,936 \\
+$R^2$ (within) & -0.0217 & -0.3560 & -0.2388 & -0.2189 \\
+Clusters & 161.0 & 154.0 & 129.0 & 129.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Dependent variable: log GDP PPP per capita (constant 2021 int\$). Standard errors clustered at the country level in parentheses. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$. GDP for 2025--2026 projected using IMF WEO growth rates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

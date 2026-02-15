@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "description": "Check LaTeX files for common mistakes",
+        "matcher": "Write|Create|Edit.*\\.tex",
+        "command": "grep -n '\\\\hline\\|\\[h\\]\\|\\\\begin{table}\\[h\\]' paper/sections/*.tex paper/tables/*.tex 2>/dev/null && echo '⚠️  Found forbidden LaTeX patterns (\\hline or [h] placement)' || echo '✅ LaTeX quality check passed'"
+      },
+      {
+        "description": "Verify no raw_data files were modified",
+        "matcher": "Write|Create|Edit.*raw_data",
+        "command": "echo '🚫 ERROR: Attempted to modify raw_data/ — this directory is read-only!' && exit 1"
+      }
+    ],
+    "PostSession": [
+      {
+        "description": "Remind to update project state",
+        "command": "echo '📋 Remember to run /update-state to track progress'"
+      }
+    ]
+  }
+}

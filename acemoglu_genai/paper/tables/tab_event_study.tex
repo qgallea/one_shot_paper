@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\caption{Event Study: Dynamic Treatment Effects}
+\label{tab:event_study}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+Relative Year ($k$) & $\hat{\beta}_k$ & Std. Error & 95\% CI \\
+\midrule
+-10 & 0.0385 & (0.0441) & [-0.0479, 0.1249] \\
+-9 & -0.0212 & (0.0294) & [-0.0789, 0.0364] \\
+-8 & -0.0212 & (0.0266) & [-0.0732, 0.0309] \\
+-7 & -0.0164 & (0.0232) & [-0.0619, 0.0291] \\
+-6 & -0.0129 & (0.0202) & [-0.0526, 0.0267] \\
+-5 & -0.0125 & (0.0177) & [-0.0471, 0.0221] \\
+-4 & -0.0065 & (0.0159) & [-0.0377, 0.0246] \\
+-3 & -0.0040 & (0.0134) & [-0.0303, 0.0223] \\
+-2 & -0.0217** & (0.0084) & [-0.0382, -0.0052] \\
+-1 (ref.) & 0 & -- & -- \\
+0 & 0.0106 & (0.0089) & [-0.0069, 0.0281] \\
+1 & -0.0077 & (0.0150) & [-0.0372, 0.0218] \\
+2 & -0.0279 & (0.0208) & [-0.0686, 0.0128] \\
+3 & -0.0248 & (0.0237) & [-0.0712, 0.0216] \\
+4 & -0.0210 & (0.0263) & [-0.0725, 0.0305] \\
+\midrule
+Country FE & Yes & & \\
+Year FE & Yes & & \\
+Observations & 4,288 & & \\
+Clusters & 161.0 & & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Dependent variable: log GDP PPP pc. Omitted category: $k=-1$ (2021). Leads binned at $k=-10$, lags at $k=+4$. Clustered SEs at country level. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

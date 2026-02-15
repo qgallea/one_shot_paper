@@ -1,0 +1,57 @@
+Dear claude,
+
+
+
+I would like to use Claude Code to write a scientific paper in econometrics. 
+
+
+
+My goal is simple I want to test Acemoglu's hypothesis on juncture times.
+
+
+
+The idea is to compare the evolution of GDP ppp pc (eventually in log) between two groups of countries post GenAI revolution (defined as post 2022 so starting in 2023): those with high rule of law and those with low rule of law. 
+
+
+
+To do this I want to use Diff-in-Diff. 
+
+
+
+I will provide the data into a folder called raw_data. Claude will have to clean, merge, select a sample and save all the cleaned data into a folder data. To clean the data claude can use notebooks in a folder called code_build
+
+Claude will also have to create python code in notebooks in a folder code_run to run the analysis and create figures as well as tables.
+
+
+
+The paper should be written in Latex.
+
+
+
+Key literature papers will be included in the literature folder (paper on Diff-in-Diff and on acemoglu thesis).
+
+
+
+Now, I want you to read carefully the transcript attached. Based on this you need to help me setup Claude Code to do this as autonomously as possible. Creating a CLAUDE.md, eventually MCP, choosing which agents to import (SKILL.md) etc. 
+
+---------------------------
+Initial answer
+Here's your complete Claude Code project setup, Quentin. Extract it and cd into it to start working. Here's what I built and why, mapped to the 7 levels from the transcript:
+
+Level 2 — CLAUDE.md (the brain of the project): Contains the project purpose, folder conventions, the exact DiD specification, non-negotiable rules (never modify raw_data, always cluster SEs, use log GDP, use pre-treatment RoL only), common mistakes to avoid (no post-treatment controls, no GDP in levels), and pointers to all supporting files. Kept under 30 rules — detailed context lives in the skills.
+Level 3 — Slash Commands, Skills & Hooks:
+5 slash commands for your repeatable tasks: /clean-data, /run-regression, /create-figure, /write-section, /update-state. Each is a saved prompt with instructions, quality checks, and output conventions — you just pass your arguments.
+3 skills that Claude Code auto-loads when relevant: econometrics (DiD best practices, TWFE concerns, Python code patterns for linearmodels/pyfixest, event study setup), latex-academic (table formatting with booktabs, citation patterns, section templates), data-cleaning (country code standardization, WDI/WGI quirks, merge validation).
+Hooks in settings.json automatically check for forbidden LaTeX patterns (\hline, bad float placement) and block writes to raw_data/.
+Level 5 — GSD-style Planning: The .planning/ folder contains a 6-phase roadmap (Data Cleaning → Descriptive → Main Analysis → Robustness → Writing → Polish) with checkboxes and acceptance criteria, plus a state.md tracker that gets updated as you progress. This solves the context rot problem by keeping project memory in files, not in the context window.
+Level 6 — Agent Team: Three sub-agents (data-engineer, econometrician, paper-writer) with isolated contexts. You can run them in parallel terminals — e.g., one cleaning data while another writes the literature review.
+
+To get started:
+
+Extract the archive, cd acemoglu-did-project
+Drop your raw data files into raw_data/ and literature PDFs into literature/
+pip install -r requirements.txt
+Run claude and start in plan mode (Shift+Tab): ask it to review the roadmap and raw data, then plan Phase 1
+Switch to execute mode and use /clean-data [your dataset] to process each file
+
+No MCP is needed for this project since your data is local files, not in cloud apps. If you later want to pull data directly from the World Bank API, you could add an MCP for that, but for now the simpler file-based approach is better for reproducibility.

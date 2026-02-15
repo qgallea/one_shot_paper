@@ -1,0 +1,68 @@
+\section{Data Appendix}\label{sec:appendix}
+
+\subsection{Variable Definitions and Sources}
+
+Table~\ref{tab:codebook} provides detailed definitions and sources for all variables used in the analysis.
+
+\begin{table}[htbp]
+\centering
+\caption{Variable Definitions and Sources}
+\label{tab:codebook}
+\small
+\begin{tabular}{lp{6cm}l}
+\toprule
+Variable & Definition & Source \\
+\midrule
+\texttt{gdp\_ppp\_pc} & GDP per capita, PPP, constant 2021 international \$ & WDI / IMF WEO \\
+\texttt{log\_gdp\_ppp\_pc} & Natural log of GDP per capita (PPP) & Computed \\
+\texttt{gdp\_projected} & $=1$ if GDP value is IMF-projected (2025--2026) & Computed \\
+\texttt{rol\_estimate} & WGI Rule of Law estimate ($-2.5$ to $+2.5$) & WGI \\
+\texttt{rol\_baseline} & Average Rule of Law, 2015--2019 & Computed \\
+\texttt{high\_rol} & $=1$ if \texttt{rol\_baseline} $\geq$ median & Computed \\
+\texttt{post2022} & $=1$ if year $\geq 2023$ & Computed \\
+\texttt{trade\_openness} & Trade as \% of GDP & WDI \\
+\texttt{human\_capital} & Human Capital Index & PWT \\
+\texttt{internet\_pct} & Internet users (\% of population) & WDI \\
+\texttt{population} & Total population & WDI \\
+\texttt{gdp\_growth} & Annual GDP growth (\%) & WDI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{GDP Projection Methodology}
+
+For the years 2025 and 2026, observed WDI GDP PPP per capita data is not yet available. We project these values using the following procedure:
+
+\begin{enumerate}
+    \item Let $\text{GDP}^{\text{WDI}}_{i,2024}$ denote the last observed WDI GDP per capita (PPP, constant 2021 international \$) for country $i$.
+    \item From the IMF World Economic Outlook (February 2026 release), we obtain nominal GDP per capita (current USD) for 2024, 2025, and 2026.
+    \item We compute the IMF implied growth rates:
+    \begin{align}
+        g_{i,2025} &= \frac{\text{GDP}^{\text{IMF}}_{i,2025}}{\text{GDP}^{\text{IMF}}_{i,2024}} \\
+        g_{i,2026} &= \frac{\text{GDP}^{\text{IMF}}_{i,2026}}{\text{GDP}^{\text{IMF}}_{i,2025}}
+    \end{align}
+    \item We project PPP values as:
+    \begin{align}
+        \text{GDP}^{\text{proj}}_{i,2025} &= \text{GDP}^{\text{WDI}}_{i,2024} \times g_{i,2025} \\
+        \text{GDP}^{\text{proj}}_{i,2026} &= \text{GDP}^{\text{proj}}_{i,2025} \times g_{i,2026}
+    \end{align}
+\end{enumerate}
+
+This approach assumes that the ratio of nominal to PPP GDP per capita remains approximately constant over a two-year horizon. Country fixed effects in our regressions absorb any systematic bias introduced by this approximation. As shown in Section~\ref{sec:robustness}, restricting the sample to observed GDP data (2000--2024) yields nearly identical estimates.
+
+\subsection{Event Study Coefficients}
+
+Table~\ref{tab:event_study} reports the full set of event study coefficients from the dynamic specification (Equation~\ref{eq:event}).
+
+\input{tables/tab_event_study}
+
+\subsection{Rule of Law Distribution}
+
+Figure~\ref{fig:rol_dist} displays the distribution of baseline Rule of Law scores across countries, with the median cutoff used for treatment assignment indicated by a vertical line. The distribution is approximately bimodal, with clusters of countries at both low and high values of the index.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig_rol_distribution.pdf}
+    \caption{Distribution of baseline Rule of Law scores (average 2015--2019). Vertical line indicates the median cutoff used for treatment assignment.}
+    \label{fig:rol_dist}
+\end{figure}

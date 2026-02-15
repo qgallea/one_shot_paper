@@ -1,0 +1,52 @@
+\section{Results}\label{sec:results}
+
+\subsection{Descriptive Evidence}
+
+Before turning to regression estimates, we present descriptive evidence on the evolution of GDP per capita across institutional groups. Figure~\ref{fig:timeseries} plots the mean of log GDP per capita (PPP) for high- and low-rule-of-law countries over the period 2000--2026. Both groups exhibit steady upward trends, with a visible dip during the 2008--2009 global financial crisis and the 2020 COVID-19 recession. The gap between groups remains roughly constant over the sample period, with no apparent divergence following the onset of GenAI in 2023.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig_timeseries_gdp.pdf}
+    \caption{Mean log GDP per capita (PPP) by Rule of Law group, 2000--2026.}
+    \label{fig:timeseries}
+\end{figure}
+
+Figure~\ref{fig:parallel} presents a descriptive event study, plotting the difference in mean log GDP per capita between high- and low-rule-of-law countries relative to the 2022 baseline. The pre-treatment differences fluctuate within a narrow band, providing suggestive visual evidence of parallel trends. The post-treatment points (2023--2026) show no clear break from the pre-treatment pattern.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig_parallel_trends.pdf}
+    \caption{Descriptive event study: difference in mean log GDP per capita between high- and low-RoL groups, normalized to zero in 2022.}
+    \label{fig:parallel}
+\end{figure}
+
+\subsection{Main DiD Estimates}
+
+Table~\ref{tab:main_results} reports the main DiD regression results across four progressive specifications. In column~(1), the baseline specification with only country and year fixed effects, the estimated coefficient on $\text{HighRoL}_i \times \text{Post2022}_t$ is $-0.037$ ($\text{SE} = 0.040$, $p = 0.353$). The estimate is negative---suggesting, if anything, that high-rule-of-law countries experienced \textit{lower} relative growth after the GenAI shock---but not statistically distinguishable from zero.
+
+\input{tables/tab_main_results}
+
+Adding controls for trade openness and log population in column~(2) leaves the estimate virtually unchanged ($\hat{\beta} = -0.036$, $p = 0.259$), though the sample size falls to 3,622 due to missing control data. In column~(3), further controlling for human capital and internet penetration yields a somewhat larger negative coefficient ($\hat{\beta} = -0.057$, $p = 0.076$), which is marginally significant at the 10\% level. However, this specification reduces the sample to 2,936 observations, and the result does not survive the addition of GDP growth as a control in column~(4), where the coefficient attenuates to $-0.050$ ($p = 0.126$).
+
+Across all specifications, the point estimates are negative, small in magnitude, and generally not statistically significant. The negative sign is the \textit{opposite} of what the critical junctures hypothesis predicts: rather than benefiting disproportionately from the GenAI revolution, countries with stronger institutions appear to have experienced marginally slower relative growth in the post-2022 period.
+
+\subsection{Event Study}
+
+Figure~\ref{fig:event_study_reg} presents the results of the dynamic event study specification (Equation~\ref{eq:event}). The estimated coefficients $\hat{\delta}_k$ are plotted with 95\% confidence intervals, with the year 2021 ($k = -1$) as the reference period.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig_event_study_regression.pdf}
+    \caption{Event study: dynamic treatment effects of $\text{HighRoL}_i \times \mathbf{1}[t - 2022 = k]$. Reference period: $k = -1$ (2021). 95\% confidence intervals based on country-clustered standard errors.}
+    \label{fig:event_study_reg}
+\end{figure}
+
+The pre-treatment coefficients ($k < 0$) show some variation around zero, with a statistically significant negative coefficient at $k = -2$ (year 2020). A Wald test for the joint significance of all pre-treatment leads rejects the null of zero at the 5\% level ($\chi^2(9) = 20.86$, $p = 0.013$). This raises concerns about the parallel trends assumption: the two groups may have been on slightly different trajectories even before the GenAI shock.
+
+The post-treatment coefficients ($k = 1, 2, 3, 4$, corresponding to 2023--2026) are uniformly small and statistically insignificant, hovering near zero. There is no evidence of a growing treatment effect over the post-treatment period, as one might expect if institutional advantages in AI adoption were accumulating over time.
+
+\subsection{Economic Interpretation}
+
+The baseline point estimate of $\hat{\beta} = -0.037$ implies that high-rule-of-law countries experienced approximately 3.6\% lower GDP per capita growth relative to low-rule-of-law countries over the post-2022 period, holding all else equal.\footnote{For a coefficient on a log-dependent variable, the approximate percentage interpretation is $(e^{\hat{\beta}} - 1) \times 100 \approx -3.6\%$.} However, this estimate is not statistically significant and should not be given a causal interpretation.
+
+Even if we were to take the point estimate at face value, it is worth noting that $-3.7$ log points spread over four post-treatment years translates to roughly $-0.9$ percentage points per year of differential growth---a small effect relative to the average GDP growth rate of 3--4\% per year in our sample. The 95\% confidence interval for the baseline specification spans roughly $[-0.12, +0.04]$, meaning we cannot rule out effects in either direction of economically meaningful magnitude.

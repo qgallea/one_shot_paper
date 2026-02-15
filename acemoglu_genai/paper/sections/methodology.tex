@@ -1,0 +1,43 @@
+\section{Methodology}\label{sec:methodology}
+
+\subsection{Identification Strategy}
+
+We exploit the sudden onset of the GenAI revolution as a quasi-natural experiment. The release of ChatGPT in November 2022 and the rapid proliferation of large language models in 2023 constitute a sharp, global technological shock. Our identification strategy leverages the prediction from the critical junctures framework \citep{acemoglu2025nobel} that countries with stronger institutions should benefit disproportionately from this shock, leading to a divergence in economic performance along institutional lines.
+
+The key advantage of this setting for DiD estimation is that the timing of treatment is uniform across all countries: the GenAI shock arrived simultaneously for all economies. This eliminates the staggered-adoption concerns highlighted by \citet{goodmanbacon2021} and \citet{dechaisemartin2020}, under which the standard two-way fixed effects (TWFE) estimator may produce biased estimates. With a single treatment date, the TWFE estimator reduces to a straightforward comparison of pre-post changes across treatment and control groups \citep{baker2025did}.
+
+\subsection{Econometric Model}
+
+Our baseline specification is:
+\begin{equation}\label{eq:did}
+\log(\text{GDP\_PPP\_pc})_{it} = \alpha_i + \lambda_t + \beta \left(\text{HighRoL}_i \times \text{Post2022}_t\right) + \varepsilon_{it}
+\end{equation}
+where $\log(\text{GDP\_PPP\_pc})_{it}$ is the natural logarithm of real GDP per capita (PPP, constant 2021 international dollars) for country $i$ in year $t$; $\alpha_i$ are country fixed effects, absorbing all time-invariant country characteristics; $\lambda_t$ are year fixed effects, absorbing common global shocks; $\text{HighRoL}_i$ is a binary indicator equal to one for countries with above-median baseline Rule of Law (averaged over 2015--2019); and $\text{Post2022}_t$ is a binary indicator equal to one for $t \geq 2023$. The coefficient of interest is $\beta$, which captures the differential change in log GDP per capita for high-rule-of-law countries relative to low-rule-of-law countries after the onset of the GenAI era. Note that $\text{HighRoL}_i$ and $\text{Post2022}_t$ are individually absorbed by the country and year fixed effects, respectively.
+
+We progressively augment the baseline with time-varying controls:
+\begin{equation}\label{eq:did_controls}
+\log(\text{GDP\_PPP\_pc})_{it} = \alpha_i + \lambda_t + \beta \left(\text{HighRoL}_i \times \text{Post2022}_t\right) + X'_{it}\gamma + \varepsilon_{it}
+\end{equation}
+where $X_{it}$ includes trade openness, log population, human capital, internet penetration, and GDP growth. These controls account for time-varying confounders that may differentially affect the two groups. We report four specifications, building up controls progressively, to assess the sensitivity of $\hat{\beta}$ to the inclusion of covariates.
+
+Standard errors are clustered at the country level throughout to account for serial correlation within countries \citep{angristpischke2009}.
+
+\subsection{Event Study Specification}
+
+To assess the parallel trends assumption and examine the dynamic trajectory of the treatment effect, we estimate an event study specification:
+\begin{equation}\label{eq:event}
+\log(\text{GDP\_PPP\_pc})_{it} = \alpha_i + \lambda_t + \sum_{k \neq -1} \delta_k \left(\text{HighRoL}_i \times \mathbf{1}[t - 2022 = k]\right) + \varepsilon_{it}
+\end{equation}
+where $k$ indexes years relative to the treatment date (2022), with $k = -1$ (the year 2021) serving as the reference period. The coefficients $\delta_k$ for $k < 0$ test the parallel trends assumption: if trends were parallel prior to the GenAI shock, these coefficients should be close to zero and statistically insignificant. The coefficients $\delta_k$ for $k \geq 0$ capture the dynamic treatment effect in each post-treatment year. We bin the earliest leads at $k = -10$ (pooling all years 2000--2012) to increase precision.
+
+\subsection{Identifying Assumptions}
+
+The validity of our DiD design rests on several assumptions:
+
+\paragraph{Parallel trends.} In the absence of the GenAI shock, high- and low-rule-of-law countries would have followed parallel trajectories in log GDP per capita. We assess this assumption using the event study specification described above and report a Wald test for the joint significance of pre-treatment leads.
+
+\paragraph{No anticipation.} Countries did not adjust their economic behavior in anticipation of the GenAI shock before 2023. This is plausible given the unexpected nature and timing of ChatGPT's release.
+
+\paragraph{SUTVA.} The Stable Unit Treatment Value Assumption requires that one country's treatment status does not affect another country's outcome. In practice, international trade and capital flows create potential spillovers. We note this limitation but argue that any such spillovers would attenuate rather than amplify the treatment effect, biasing our estimates toward zero.
+
+\paragraph{Stable composition.} Treatment assignment is based on pre-treatment institutional quality (averaged over 2015--2019) and is fixed throughout the sample period. No country switches group based on post-treatment changes in Rule of Law.
