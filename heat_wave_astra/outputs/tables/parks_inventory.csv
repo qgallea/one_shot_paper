@@ -1,0 +1,14 @@
+ACCESS_TYP,TYPE,n
+No Public Access,Local Park,10
+No Public Access,Natural Areas,193
+No Public Access,Regional Open Space,4
+Open Access,Local Park,1455
+Open Access,Natural Areas,391
+Open Access,Regional Open Space,539
+Open Access,Regional Recreation Park,20
+Restricted Access,Local Park,122
+Restricted Access,Natural Areas,36
+Restricted Access,Regional Open Space,42
+Restricted Use,Local Park,2
+Unknown Access,Natural Areas,172
+Unknown Access,Regional Open Space,49

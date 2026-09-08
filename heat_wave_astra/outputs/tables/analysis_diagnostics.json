@@ -1,0 +1,35 @@
+{
+  "n_days": 2556,
+  "n_waves": 40,
+  "n_singletons": 35,
+  "n_hot_days": 174,
+  "days_with_multiple_event_terms": 402,
+  "days_outside_all_windows": 1448,
+  "mean_wave_duration": 3.475,
+  "median_wave_duration": 3.0,
+  "max_wave_duration": 10,
+  "near_500m_share_main": 0.5766089281477115,
+  "outcomes": {
+    "violence": {
+      "total": 408797,
+      "mean": 159.93622848200312,
+      "sd": 25.439115029427747,
+      "min": 94,
+      "max": 319
+    },
+    "partner": {
+      "total": 101420,
+      "mean": 39.679186228482,
+      "sd": 9.703731255390958,
+      "min": 16,
+      "max": 107
+    },
+    "serious": {
+      "total": 183389,
+      "mean": 71.74843505477308,
+      "sd": 13.782788605280675,
+      "min": 35,
+      "max": 203
+    }
+  }
+}

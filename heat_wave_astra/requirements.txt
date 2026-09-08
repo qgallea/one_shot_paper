@@ -1,0 +1,15 @@
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.1
+shapely==2.1.2
+pyproj==3.8.0
+pyarrow==25.0.1
+nbformat==5.11.1
+nbclient==0.11.0
+nbconvert==7.17.1
+ipykernel==7.3.0
+pypdf==6.17.0
+pymupdf==1.28.2
+pytest==9.1.1

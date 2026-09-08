@@ -1,0 +1,269 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,longtable,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{315A72}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{pdflscape}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\graphicspath{{../outputs/figures/}}
+\input{generated/macros}
+\title{Heatwave Timing and Recorded Violence in Los Angeles\\[0.3em]
+\large A recurring-event study of hot days, heatwave spells, and park proximity}
+\author{GPT-6 Astra}
+\date{September 2026\\\small Reproducible observational working paper}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+\noindent This paper studies police-recorded violence around recurrent heat events in the City of Los Angeles and asks whether proximity to public parks moderates the response. The analysis combines \Nviolence{} distinct violence records, including \Npartner{} intimate-partner assaults, with daily weather and a 2016 park inventory. During 2017--2023, \Nhot{} days reach a maximum temperature of at least $32.2^{\circ}$C, forming \Nwaves{} multi-day heatwaves and \Nsingletons{} isolated hot days. A joint lead--lag model represents overlapping onsets without duplicating observations. Relative to the day before heatwave onset, recorded violence is \ViolenceHeatEst\% higher on average over days 0--2 (95\% CI: \ViolenceHeatLo{} to \ViolenceHeatHi\%); intimate-partner assault is \PartnerHeatEst\% higher (\PartnerHeatLo{} to \PartnerHeatHi\%). Holm-adjusted $p$-values for the planned family of four main tests are \ViolenceHeatHolm{} and \PartnerHeatHolm{}, respectively. Within-police-area contrasts between locations within 500 m of a park and farther locations are imprecise and do not establish buffering. Positive citywide point estimates persist across the reported specifications, but precision depends on the event definition and sample. The results support a short-run heat--violence association while leaving the causal effect of existing parks, and the difference between singleton and spell responses, unresolved.
+\end{abstract}
+\vspace{0.3em}
+\textbf{Keywords:} extreme heat; violence; intimate-partner assault; recurrent events; parks; Los Angeles.
+
+\section{Introduction}
+
+Extreme heat may change the frequency and timing of interpersonal violence through physiological stress, sleep disruption, changes in activity, and changes in the settings in which people interact. These mechanisms need not operate on the same day as the temperature peak. Nor does a single hot day necessarily represent the same exposure as a sequence of hot days. A useful empirical account should therefore distinguish the event definition, the response trajectory, and the uncertainty surrounding both.
+
+This paper asks two questions. First, how does recorded violence evolve before and after the onset of unusually hot weather in Los Angeles? Second, does that trajectory differ between locations close to public parks and farther locations within the same broad police area? We operationalize ``green zones'' as proximity to open-access park polygons. This is a measurable feature of the public data; it is not equivalent to canopy cover, measured shade, a cooling intervention, or an environmental zoning designation.
+
+There is already direct evidence on the LA heat--crime relationship. \citet{heilmann2021} analyze daily crime at a fine geographic scale and document stronger heat gradients in poorer neighborhoods, together with correlates involving vegetation and the built environment. Our contribution is an explicitly reproducible dynamic extension: a distinction between singleton hot days and maximal multi-day spells, joint handling of repeated onsets, inference at the daily exposure scale, and a transparent park-proximity contrast. We do not claim to be the first study of heat, crime, or greenery in Los Angeles.
+
+The supplied literature also motivates a distinct intimate-partner outcome. In Madrid, \citet{sanz2018} report different lags for femicides, police reports, and help-line calls. In New Orleans, \citet{dey2025} examine domestic-violence-related calls using both absolute and relative thermal thresholds and multiple exposure durations. Those outcomes and exposure definitions differ from occurrence-dated LA crime records, so their numerical estimates are not directly comparable to ours. In particular, an emergency call is not the same observation as a recorded offense.
+
+The primary results indicate higher recorded violence shortly after heatwave onset, with weaker evidence after correcting for the four main tests. Park moderation is unresolved. That distinction matters: evidence of a heat-associated increase does not itself demonstrate that placing a park nearby would prevent it. The empirical analysis and notebook are designed to make this distinction explicit rather than to produce a uniformly affirmative result.
+
+\section{Data and measurement}
+
+\subsection{Crime records and sample integrity}
+
+We use the LAPD legacy extracts for 2010--2019 and 2020--2024, downloaded on September 7, 2026 \citep{lapd2010,lapd2020}. The main sample is January 1, 2017 through December 31, 2023. This avoids the March 2024 records-system transition described in the dataset metadata and places the outcome period after the 2016 park inventory. The geographical target is the City of Los Angeles as represented in LAPD reporting, not Los Angeles County as a whole.
+
+The primary outcome is a documented composite of physical violence: homicide, rape and attempted rape, robbery and attempted robbery, aggravated assault, simple assault/battery, and physical child abuse, identified by the primary crime code. There are \Nviolence{} distinct records over \Ndays{} days, averaging \ViolenceMean{} per day. The secondary outcome consists of codes 236 and 626, labeled intimate-partner aggravated and simple assault; it contains \Npartner{} records, or \PartnerMean{} per day. It covers the recorded partner-assault categories across the persons represented by those codes, not all forms of domestic abuse and not a female-only victim sample. A narrower serious-violence composite is reported as a sensitivity check. Appendix~\ref{app:codes} gives the exact codebook. These counts are not presented as official UCR totals.
+
+We count each distinct Division of Records number once, using the occurrence date and primary offense. Less serious secondary codes do not create additional incidents. Public source counts are checked against all downloaded pages. The 2016 extract contains 14,021 exact duplicate rows by incident ID; the retained fields agree for every duplicate, and deduplication leaves 58,240 records. The 2017--2023 main sample contains no duplicate IDs. The 2015 extract has implausibly sparse coverage in several police areas and is excluded from estimation and baseline normalization. This quality-driven change from the initial 2015--2016 baseline is recorded in the project change log. All 21 police areas have positive annual counts in the main sample. These checks establish internal consistency of the downloaded extract, not complete ascertainment of violence.
+
+Occurrence dates are more appropriate for studying exposure timing than report dates, but retrospective date errors remain possible. We repeat the analysis for records reported within seven days of occurrence. We retain records with missing coordinates in citywide counts; the spatial analysis excludes \NmissingGeo{} records with missing, zero, or implausible coordinates. Thus \PctGeo\% of main-sample records meet the coordinate screen. Addresses are not downloaded, and point locations are not interpreted as residences or victim exposure locations.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Outcome and event coverage in the main sample}
+\label{tab:annual}
+\input{generated/annual_table}
+\caption*{\footnotesize Notes: Partner assault is a subset of the violence composite. A hot day has downtown maximum temperature $\geq32.2^{\circ}$C; spells contain at least two consecutive hot days. Counts use occurrence dates and deduplicated IDs. Geocoding is evaluated for the primary composite.}
+\end{table}
+
+\subsection{Weather and events}
+
+The main exposure is the daily maximum temperature from NOAA GHCN-Daily station USW00093134, Los Angeles Downtown/USC \citep{noaa}. We read the fixed-width daily observations in their documented units, convert tenths of degrees Celsius and precipitation in tenths of millimeters, and exclude values carrying a nonblank quality flag. Missing observations remain missing. Maximum temperature, minimum temperature, and precipitation are complete in the downtown main sample.
+
+Let $H_t=1\{T_t^{\max}\geq32.2^{\circ}\mathrm{C}\}$, approximately $90^{\circ}$F. An event is a maximal uninterrupted run of hot days. A singleton has length one; a heatwave has length at least two. Its onset is the first hot day, even though classifying a run as multi-day requires observing the subsequent weather. A cool day splits events. Unknown adjacent weather makes a run's classification incomplete rather than cool. The construction uses a wider weather calendar to avoid censoring runs at outcome-sample endpoints.
+
+There are \Nwaves{} heatwaves, \Nsingletons{} singletons, and \Nhot{} hot days. Heatwaves have a median duration of three days, a mean of 3.48 days, and a maximum duration of ten days. Figure~\ref{fig:design} shows the actual sequences and the average temperature profile around onset. Temperature rises before day zero. Consequently, day $-1$ is a relatively warm comparison day, and the event path should not be read as a discontinuity at an administratively meaningful threshold.
+
+The downtown measure represents a common urban weather shock, with substantial spatial exposure error. Over available observations, LAX has 45 hot days and Burbank 435, compared with 174 downtown. Although their maximum temperatures correlate strongly with downtown temperatures, the frequency of threshold exceedance varies sharply. We therefore do not assume identical physiological heat exposure throughout LA or infer measured park cooling from a citywide station.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figure_1_event_design.pdf}
+\caption{Defining and observing recurrent heat events}
+\label{fig:design}
+\caption*{\footnotesize Notes: Panel A shows all main-sample hot-day runs. Panel B is an observed 2020 sequence, not simulated data. Panel C aligns the 40 heatwave onsets; shading is the interquartile range of temperature across events, not a confidence interval. Other hot events may occur within these descriptive windows.}
+\end{figure}
+
+\subsection{Park proximity}
+
+The county's 2016 Parks and Recreation Needs Assessment supplies 3,035 park/open-space features, including 2,405 coded ``Open Access'' \citep{parks2016}. The primary measure includes those open-access polygons across park types; natural areas are therefore included. Unknown, restricted, and no-public-access features are excluded. We repair invalid geometry if necessary and compute nearest-polygon distance in NAD83/UTM zone 11N meters. A location within 500 m, including inside a park, is classified as near. The farther group contains the remaining valid locations. The inventory is treated as a fixed pre-outcome spatial proxy; the retrieved service does not establish park opening dates or prove that boundaries remained unchanged after 2016.
+
+The comparison is between fixed geographic sets of recorded incident locations. It does not estimate a population incidence rate: residential population, daytime population, and park visits are not measured. Nor is straight-line distance a walk-time or shade measure. We report alternative radii of 250 and 1,000 m, local parks only, and exclusion of park interiors. At 1,000 m, one police area has no farther-group baseline incidents; that sensitivity uses the other 20 areas and renormalized weights. All 21 areas support the primary comparison.
+
+\section{Empirical design}
+
+\subsection{Recurring-event time series}
+
+Let $S_t$ and $W_t$ indicate the onset of a singleton and a multi-day heatwave. For citywide outcome $Y_t$, estimate
+\begin{equation}
+Y_t = C_t'\gamma + \sum_{k=-7}^{14}\beta^S_k S_{t-k}
+                       + \sum_{k=-7}^{14}\beta^W_k W_{t-k}+u_t.
+\label{eq:main}
+\end{equation}
+Here $C_t$ contains year-by-month fixed effects, day-of-week indicators, a common within-month linear day trend, federal holiday indicators, separate indicators for New Year's Day, July 4, Halloween, Christmas, and New Year's Eve, daily precipitation, and a rain indicator. Exact calendar-date fixed effects would absorb the common heat exposure and are not included in the citywide model. Identification comes from within-calendar-stratum variation over repeated weather sequences, not from never-treated LA neighborhoods.
+
+Following the recurring-event discussion in \citet{miller2023}, more than one event-time regressor may be active on a date. For example, a date can be five days after one onset and the onset of another. We keep a single daily observation and include both contributions. There are \Noverlap{} main-sample dates with multiple active event-time terms and \Noutside{} outside all modeled onset windows. This avoids treating overlapping windows as independent replicated observations. The connection to distributed-lag models clarifies the role of dynamic restrictions \citep{schmidheiny2023}; the present regressors are onset pulses, not an absorbing treatment indicator.
+
+All event coefficients, including $k=-1$, are estimated. An intercept and dates outside the response window permit their estimation under the finite-window restriction. The displayed path is
+\begin{equation}
+\tau^q_k=\beta^q_k-\beta^q_{-1},\qquad q\in\{S,W\}.
+\end{equation}
+The primary summary is $\bar\tau^W_{0:2}=(\beta^W_0+\beta^W_1+\beta^W_2)/3-\beta^W_{-1}$. Citywide percentages divide count contrasts by the full-sample daily outcome mean. We also report onset-day, first-week average, and first-week summed contrasts. The sum multiplies the baseline coefficient by seven; its standard error uses the full covariance matrix. It is not a percentage increase in the entire week's crime count.
+
+Equation~\eqref{eq:main} imposes an additive response to recurrent onsets and zero contributions outside the modeled lead--lag window. Its coefficients condition on other observed onsets, including subsequent ones. They describe a partial response to a type of weather sequence, not the total effect of changing the weather process. Pooling different spell lengths also assumes a useful common linear projection across their distinct trajectories. Changing the threshold or minimum run length changes that projection's target; it is not an experiment that adds one hot day to an otherwise identical event.
+
+For a causal interpretation, residual heat timing must be unrelated to other violence determinants after the calendar/weather controls, and the dynamic specification must capture relevant persistence. Those assumptions cannot be verified from the event plot. Unmeasured activity, wildfire or pollution episodes, local temperature, reporting behavior, and policing remain concerns. The analysis is therefore presented as an adjusted association. Lead coefficients are diagnostics for dynamics and confounding, not proof of parallel trends, especially because observed temperature rises before onset \citep{roth2022}.
+
+\subsection{A within-area moderation contrast}
+
+We compare proportional changes near and farther from parks within each LAPD geographic area. Let $Y_{agt}$ denote an outcome count in area $a$, proximity group $g\in\{N,F\}$, on date $t$. Define $\mu_{ag}$ as that group's mean daily count in the deduplicated 2016 baseline and set
+\begin{equation}
+w_a=\frac{\mu_{aN}+\mu_{aF}}{\sum_b(\mu_{bN}+\mu_{bF})},\qquad
+D_t=100\sum_a w_a\left(\frac{Y_{aNt}}{\mu_{aN}}-\frac{Y_{aFt}}{\mu_{aF}}\right).
+\label{eq:gap}
+\end{equation}
+The weights and denominators are outcome-specific, held fixed during the main sample, and common across the near and farther series. This prevents changing area composition or raw count levels from being mistaken for differential proportional responsiveness. The baseline estimation uncertainty is not propagated; intervals are conditional on the measured baseline. Equal-area weighting is a sensitivity check.
+
+We replace $Y_t$ in equation~\eqref{eq:main} with $D_t$. The heatwave coefficients, normalized to day $-1$, measure how much more or less the near group changes in baseline percentage points. A negative contrast is consistent with buffering. Same-area, same-date shocks cancel if they enter both groups equally in these normalized units. Shocks with different proportional effects by proximity do not cancel. Calendar controls permit the aggregate gap to have its own seasonal pattern.
+
+This is moderation by existing geography, not the causal effect of creating or greening a park. Within-area comparisons reduce broad geographic imbalance but do not remove differences in income, housing, air conditioning, microclimate, neighborhood activity, or police response between the two location sets. Park access may also change activity and where incidents occur. Cooling is one possible mechanism; neither its presence nor its contribution is directly measured. Evidence that greening can reduce violence in a randomized setting \citep{branas2018} or cool urban settings \citep{bowler2010} provides motivation, not identification for this comparison.
+
+\subsection{Inference, multiplicity, and planned checks}
+
+We use OLS with a Newey--West/Bartlett heteroskedasticity- and autocorrelation-consistent covariance over dates, with bandwidth 28 calendar days and a finite-sample degrees-of-freedom correction. This addresses temporal dependence at the common exposure scale; individual incident records do not form independent heat-shock clusters. Excluded dates receive zero score contributions in the full calendar, so removing pandemic years does not join distant dates as consecutive days.
+
+The main figure shows pointwise 95\% intervals and an approximate simultaneous 95\% band for each path, generated from 40,000 Gaussian draws with the estimated contrast-covariance correlation matrix. The baseline contrast is exactly zero by normalization, not estimated with infinite precision. Simultaneous coverage is within a path, not across the whole paper. We report joint tests of six normalized leads ($-7$ through $-2$) and seven raw leads ($-7$ through $-1$). We retain all four primary summaries regardless of those test results.
+
+The planned family contains the days 0--2 heatwave contrast for the primary and partner outcomes, and their two moderation contrasts. Holm correction covers these four tests; the overlap between the two outcome definitions does not invalidate that correction. Other windows, event types, and sensitivity analyses are labeled exploratory. The analysis plan was written before the first outcome models, but was not externally preregistered. Subsequent coverage/common-support changes are logged rather than retroactively represented as prespecified.
+
+\section{Results}
+
+\subsection{Short-run citywide associations}
+
+Table~\ref{tab:main} and Figure~\ref{fig:main} show the primary results. Over days 0--2, the violence contrast is \ViolenceHeatCount{} additional records per day (95\% CI: \ViolenceHeatCountLo{} to \ViolenceHeatCountHi{}), equal to \ViolenceHeatEst\% of the daily mean. The intimate-partner contrast is \PartnerHeatCount{} records per day (\PartnerHeatCountLo{} to \PartnerHeatCountHi{}), or \PartnerHeatEst\%. The conventional two-sided $p$-values are \ViolenceHeatP{} and \PartnerHeatP{}; the Holm-adjusted values are \ViolenceHeatHolm{} and \PartnerHeatHolm{}. Thus the positive point estimates and nominal intervals are suggestive, but the planned family does not reject at the 5\% level.
+
+The violence path rises near onset and returns toward its reference level during the following days. The partner-assault point estimates peak somewhat later, but the simultaneous bands do not support precise statements about a unique peak day. Several pre-onset point estimates are negative relative to day $-1$, consistent with the warming profile as well as possible residual confounding. Joint normalized-lead $p$-values are 0.233 for violence and 0.615 for partner assault; corresponding raw-lead values are 0.309 and 0.600. These tests do not establish that the counterfactual trajectory is flat.
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.94\linewidth]{figure_2_event_study.pdf}
+\caption{Dynamic citywide and park-proximity contrasts around heatwave onset}
+\label{fig:main}
+\caption*{\footnotesize Notes: Each panel uses the same event definition and calendar controls. The colored confidence band is simultaneous within that panel, conditional on the HAC covariance; whiskers are pointwise intervals. The pale vertical highlight marks days 0--2. Day $-1$ is normalized to zero. Green panels compare relative changes within police areas and then aggregate using fixed 2016 weights. Their vertical scale is baseline percentage points, not a population risk ratio. Singleton onsets enter jointly but are shown separately in Appendix Figure~\ref{fig:singletons}.}
+\end{figure}
+\end{landscape}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Primary heatwave contrasts: average days 0--2 relative to day $-1$}
+\label{tab:main}
+\input{generated/main_table}
+\caption*{\footnotesize Notes: Citywide effects are percentages of the sample mean daily count; moderation effects are near-minus-far differences in baseline percentage points. Units differ across those two targets. Intervals use a 28-day HAC covariance. Holm adjustment covers the four rows. All models use 2,556 days and jointly include singleton and heatwave onsets.}
+\end{table}
+
+\subsection{Park moderation remains unresolved}
+
+The near-minus-far days 0--2 contrast is \ViolenceParkEst{} percentage points for recorded violence (95\% CI: \ViolenceParkLo{} to \ViolenceParkHi{}) and \PartnerParkEst{} for partner assault (\PartnerParkLo{} to \PartnerParkHi{}). The first point estimate is positive and the second negative; both are imprecise. The intervals admit meaningful buffering and meaningful amplification. These results therefore neither establish park protection nor show that parks have no benefit.
+
+The normalized-lead test for violence moderation has $p=0.065$ (raw leads: 0.076), providing additional reason to be cautious about the spatial comparison. We do not use a 5\% cutoff to dismiss the visible pre-event variation. Relative activity or reporting changes near parks could be associated with impending heat even without a causal protective effect of parks.
+
+Figure~\ref{fig:parksens} shows that alternative park definitions do not produce a stable protective result. In the 1,000 m specification, the estimates are particularly noisy because the farther group becomes sparse and only 20 areas have positive baseline support. At the lower temperature threshold, the primary-violence point estimate is positive with a nominal interval above zero. That exploratory exception runs against a simple universal-buffering story and is reported rather than omitted.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figure_4_park_sensitivity.pdf}
+\caption{Sensitivity of the park moderation contrast}
+\label{fig:parksens}
+\caption*{\footnotesize Notes: Exploratory days 0--2 contrasts relative to day $-1$, with pointwise 95\% intervals. Changing the proximity radius, park type, or temperature threshold changes the target comparison. The figure does not test the effect of constructing a new park.}
+\end{figure}
+
+\subsection{Event definition and sensitivity}
+
+The estimated singleton days 0--2 changes are 1.28\% for violence and 4.37\% for partner assault, with intervals spanning zero. A direct joint-covariance comparison of heatwave and singleton summaries yields $p=0.401$ and $p=0.686$, respectively. A nominally significant heatwave coefficient and a nonsignificant singleton coefficient are not evidence that their effects differ. We cannot identify a duration dose-response from this comparison.
+
+Figure~\ref{fig:robust} reports selected citywide checks; the full grid is in Appendix~\ref{app:sens}. The violence days 0--2 estimate remains positive with year-week controls, finer day-of-month controls, a longer lead--lag window, and the prompt-report subset. Poisson quasi-maximum likelihood with the same controls and HAC inference gives a 3.25\% geometric mean rate-ratio contrast for violence and 6.47\% for partner assault, close to the OLS summaries despite the difference in scale.
+
+Precision depends on the target event. At $29.4^{\circ}$C, the violence estimate is 4.68\% (95\% CI: 2.62 to 6.73\%); at $35^{\circ}$C it is 4.12\% ($-4.21$ to 12.45\%). Requiring at least three consecutive hot days yields 2.03\% ($-1.66$ to 5.71\%). Excluding 2020--2021 gives 2.14\% ($-2.00$ to 6.28\%) for violence. These results do not justify describing the primary significance as invariant to reasonable definitions.
+
+HAC bandwidths of 14 and 56 days produce similar primary uncertainty, and a calendar-block score multiplier check leads to the same qualitative interpretation. An isolated-window analysis retains only eight heatwaves and gives larger, less generalizable estimates; it is not a preferred specification selected for statistical significance. The daily-hot-day distributed-lag alternative gives positive contemporaneous associations while holding other hot-day leads and lags fixed. Its cumulative coefficient is a different estimand from a spell-onset path. All these exploratory results are exported, including leave-one-year-out estimates.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figure_3_robustness.pdf}
+\caption{Sensitivity of the citywide days 0--2 contrast}
+\label{fig:robust}
+\caption*{\footnotesize Notes: Positive point estimates should be read together with their intervals and the changed sample/exposure definition. No multiplicity correction is applied to this exploratory grid. The Poisson row reports a geometric mean rate ratio rather than a percentage of the unconditional mean.}
+\end{figure}
+
+\section{Interpretation and limitations}
+
+The evidence is consistent with a short-run increase in recorded violence during hot weather sequences, including intimate-partner assault. The dynamics are compatible with mechanisms involving stress and changes in interaction, but the analysis does not identify those mechanisms. Reported offenses combine actual violence, reporting decisions, and administrative recording. Heat could affect each component, so underreporting need not bias the estimate in a known direction.
+
+Three limits are particularly consequential. First, only 40 primary heatwaves provide the main event variation. HAC and simultaneous bands are asymptotic approximations, and multiple days or incidents within a wave do not create independent shocks. Second, a citywide station masks coastal and inland temperature differences. The same common exposure can be measured with different error near and farther from parks, especially where parks are concentrated in mountains or less dense areas. Third, existing parks are selected features of neighborhoods. Fixed baseline shares and within-area comparisons do not identify the effect of changing that feature.
+
+Additional limits concern the static inventory, uncertain baseline measurement, rounded public coordinates, and changing population/activity distributions. A park polygon can contain hard surfaces or undeveloped land; a point near it may receive little cooling. Crime location also differs from residence, and a change in nearby activity could change incident counts without a change in individual risk. A causal study of buffering would benefit from historical canopy or measured local thermal exposure, socioeconomic and housing covariates, and plausibly exogenous changes in green-space provision. Such a design should distinguish local displacement of recorded incidents from a reduction in violence across a wider area.
+
+\section{Conclusion}
+
+An analysis that respects recurring heat events finds positive short-run heatwave-associated changes in recorded violence in Los Angeles, with weaker statistical evidence after the planned multiplicity correction. Park proximity does not show a precisely estimated protective moderating association. The empirical result is therefore a qualified heat--violence association and an unresolved adaptation mechanism. Defining events as days or spells changes both the scientific question and the supporting variation; it cannot be treated as a cosmetic plotting choice.
+
+\FloatBarrier
+\section*{Data and computational availability}
+
+The accompanying Python package constructs the event indicators, estimates the models, exports the full covariance matrices, and produces all tables and figures. The notebook \texttt{notebooks/main\_results.ipynb} rebuilds the processed inputs from cached public extracts, recomputes the primary estimates and sensitivity grid, and provides a concise narrated explanation. Exact URLs, retrieval dates, byte counts, and SHA-256 checksums appear in \texttt{data/raw/manifest.json}. Raw data and their recorded provenance are cached for offline reproduction. A project plan and subsequent changes are retained in \texttt{notes/}. The supplied AI-generated domestic-violence literature summary was used as a discovery aid; substantive claims are tied to verified original papers. No simulated observations enter the empirical results.
+
+\bibliographystyle{plainnat}
+\begingroup
+\small
+\setlength{\bibsep}{2pt}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\appendix
+\section{Outcome definitions and additional diagnostics}\label{app:codes}
+
+\subsection{Crime codes}
+The following primary codes occur in the retained extract. Code 113 represents negligent manslaughter and contributes 13 main-sample records; it is included in the documented composite. The serious-violence indicator retains the listed serious codes; it is an explicitly defined narrower composite rather than a reconciliation to published UCR statistics. The partner-assault subset is nested in the primary violence composite.
+{\small\input{generated/codebook_table}}
+
+\subsection{Raw and normalized pre-event tests}
+Raw-lead tests assess seven coefficients against zero. Relative-lead tests assess the six earlier leads against the estimated day $-1$ coefficient. The raw coefficient estimates and full covariance are supplied separately, so the graph's normalization does not conceal them.
+\begin{center}\small\input{generated/leads_table}\end{center}
+
+\subsection{Additional dynamic summaries}
+The first-week sum is a sum of adjusted day-specific contrasts, each relative to day $-1$. It is not an estimated number of preventable offenses from removing all heatwaves. In particular, it conditions on the other onsets represented in the model.
+\begin{center}\small\input{generated/dynamic_table}\end{center}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figure_A1_singletons.pdf}
+\caption{Citywide event paths for isolated hot days}
+\label{fig:singletons}
+\caption*{\footnotesize Notes: Singleton and heatwave terms are estimated jointly. The difference between their days 0--2 summaries is not statistically established.}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.96\textwidth]{figure_A2_geography.pdf}
+\caption{Observed geographic support and park distance}
+\label{fig:geography}
+\caption*{\footnotesize Notes: The map displays observed crime-location density, not a population rate. Public point locations are approximate. The weather-station marker uses the Downtown/USC location documented in NOAA's July 2018 station record. Park polygons are clipped to the display extent and do not imply a municipal boundary.}
+\end{figure}
+
+\clearpage
+\section{Complete sensitivity grid}\label{app:sens}
+
+All entries below are exploratory. The citywide table uses percentages of the daily outcome mean except for the labeled Poisson geometric mean rate-ratio contrast. The moderation table uses baseline percentage points. Isolated-window models have a selected population of eight heatwaves. The 1,000 m moderation comparison uses 20 police areas; the remaining spatial definitions use 21. The serious-violence row changes the outcome. Intervals are pointwise 95\% intervals, without adjustment across this grid.
+
+\subsection{Citywide heatwave contrasts}
+{\small\input{generated/sensitivity_citywide}}
+
+\subsection{Park-proximity contrasts}
+{\small\input{generated/sensitivity_moderation}}
+
+\subsection{Daily-threshold alternative and covariance checks}
+In the daily-threshold model, the regressor is $H_t$ rather than a spell-onset indicator. All leads $-7$ through $-1$ and lags 0 through 14 are included. The exported daily-hot-day paths are raw coefficients relative to a day with the corresponding exposure pulse absent, not renormalized to $-1$. Summing coefficients 0--6 describes the partial seven-day response to one hot-day pulse with the other exposure indicators held fixed. It does not describe the effect of a naturally occurring complete heatwave.
+
+The covariance implementation is checked against a full statsmodels OLS regression with the same HAC correction on an autoregressive synthetic test dataset. Separate tests verify event orientation, multiple active onsets, missing-weather handling, reference-period covariance, and calendar gaps. Synthetic data are used only in these tests. The empirical robustness package additionally exports 14-, 28-, and 56-day calendar-block Gaussian multiplier intervals (9,999 draws per specification) and all leave-one-year-out results. These are sensitivity diagnostics rather than exact randomization inference.
+
+\end{document}

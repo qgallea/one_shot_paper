@@ -1,0 +1,12 @@
+.venv/
+tmp/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+tools/tectonic.exe
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz

@@ -1,0 +1,35 @@
+{
+  "verified_files": 38,
+  "downloaded_incidents": 510868,
+  "main_incidents": 408797,
+  "main_partner": 101420,
+  "main_serious": 183389,
+  "main_geo_missing": 679,
+  "negative_report_delays": 0,
+  "parks_total": 3035,
+  "parks_open_access": 2405,
+  "park_types": {
+    "Local Park": 1589,
+    "Natural Areas": 792,
+    "Regional Open Space": 634,
+    "Regional Recreation Park": 20
+  },
+  "park_access": {
+    "Open Access": 2405,
+    "Unknown Access": 221,
+    "No Public Access": 207,
+    "Restricted Access": 200,
+    "Restricted Use": 2
+  },
+  "weather_missing_main": {
+    "downtown_PRCP": 0,
+    "downtown_TMAX": 0,
+    "downtown_TMIN": 0,
+    "lax_PRCP": 0,
+    "lax_TMAX": 2,
+    "lax_TMIN": 0,
+    "burbank_PRCP": 30,
+    "burbank_TMAX": 33,
+    "burbank_TMIN": 30
+  }
+}

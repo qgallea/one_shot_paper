@@ -1,0 +1,4 @@
+station,known_days,hot_days,heatwaves,correlation_with_downtown,hot_day_agreement
+downtown,2556,174,40,1.0,1.0
+lax,2554,45,11,0.9261189510122059,0.9494909945184025
+burbank,2523,435,80,0.9512057167277254,0.8925881886642886
